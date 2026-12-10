@@ -357,6 +357,15 @@ main > .panel {
   text-transform: uppercase;
 }
 
+.card-list + .button {
+  margin-top: var(--space-5);
+}
+
+#post-list > li {
+  display: flow-root;
+  grid-column: 1 / -1;
+}
+
 iframe {
   display: block;
   width: 100%;

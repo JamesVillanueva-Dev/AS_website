@@ -1,9 +1,10 @@
 Goal (set 2026-11-19): the site should look as close to as.ucsd.edu as possible. Where DESIGN.md or the rules below conflict with that look, match as.ucsd.edu.
 
 ## Tech rules (keep it simple)
-- Plain HTML5 and one CSS file. One small JS file, used only for the mobile menu button (under 20 lines). Nothing else.
+- Plain HTML5 and one CSS file. The JS is menu.js (the mobile menu button, under 20 lines) plus posts.js (loads data/posts.json on Home and News). Nothing else.
 - No frameworks or libraries: no React, Tailwind, Bootstrap, jQuery, icon packs, or animation libraries.
 - No npm, no package.json, no build step. The site must work by opening index.html in a browser.
+- Posts only show when the site is served over http (Live Server or the live site), because browsers block fetch() on file://. Everything else still works by opening the file.
 - The only external resources are the Roboto and Teko fonts from Google Fonts (as.ucsd.edu uses Roboto and Teko SemiBold), plus the Google Calendar embed on Home.
 - Copy the same header, nav, and footer into every page. Don't use JS or templates to inject them.
 - Use semantic tags: header, nav, main, section, footer. One h1 per page, and don't skip heading levels.
@@ -22,6 +23,7 @@ Goal (set 2026-11-19): the site should look as close to as.ucsd.edu as possible.
 
 ## Site content (AS Student Life)
 - Home (index.html): upcoming events, an events calendar for things to do on campus (Google Calendar embed), past events, info about the office (with the surfing cat mascot).
+- News (news.html): all posts, newest first. Posts are managed in Pages CMS through data/posts.json. Never hardcode posts into the HTML. If a post field is renamed, update .pages.yml, data/posts.json, and posts.js together.
 - SAND (sand.html), the Student Ambassador Networking and Development program: a table of open ambassador programs, advice on how to apply, events for ambassadors to market and table at, an email for companies with questions about student ambassadors at UCSD.
 - Resources (resources.html): fun facts (free printing, study spots, etc.), links to other campus resource hubs, a form for students to request events and resources.
 - Student Orgs (student-orgs.html) has the "Open Waypoint" button. Waypoint is a separate directory of UCSD student orgs and events (placeholder URL for now). Embed it in an iframe only once its headers allow framing. Don't add a second orgs page.

@@ -9,6 +9,7 @@
   <link rel="icon" href="images/favicon.png">
   <link rel="stylesheet" href="style.css">
   <script src="menu.js" defer></script>
+  <script src="posts.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -22,6 +23,7 @@
     <button type="button" aria-controls="nav-list" hidden>MENU</button>
     <ul id="nav-list">
       <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="news.html">News</a></li>
       <li>
         <a href="sand.html">SAND</a>
         <ul>
@@ -73,6 +75,13 @@
           <p>2:00–4:00 p.m. · Geisel Library, 1st Floor</p>
         </li>
       </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Latest Posts</h2>
+      <p class="post-status">No posts yet.</p>
+      <ul class="card-list" id="latest-posts"></ul>
+      <a class="button" href="news.html">See All Posts</a>
     </section>
 
     <section class="panel" id="calendar">
